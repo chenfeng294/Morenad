@@ -1,8 +1,0 @@
-{
-  "sdk_type": "gradio",
-  "resource_configuration": "platform/2v-cpu-16g-mem",
-  "port": 7860,
-  "dependencies": {
-    "python": "3.10+"
-  }
-}
