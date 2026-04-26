@@ -1,10 +1,10 @@
 ---
-name: docx-processing-lawvable
-description: Edit, query, and transform Word documents (.docx) with the SuperDoc CLI. Use when the user asks to read, search, modify, format, comment, track changes, or review changes in .docx files. Triggers on any task involving Word documents — text replacement, redlining, contract markup, template filling, bulk edits, content extraction, or document review.
+name: "Word Editor"
+description: "Edit, query, and transform Word documents (.docx) with the SuperDoc CLI. Use when the user asks to read, search, modify, format, comment, track changes, or review changes in .docx files. Triggers on any task involving Word documents — text replacement, redlining, contract markup, template filling, bulk edits, content extraction, or document review."
 metadata:
-  author: Antoine Louis (Lawvable)
-  license: AGPL-3.0
-  version: 2026.04.06
+  author: "Dr. Antoine Louis"
+  license: "agpl-3.0"
+  version: "2026-04-10"
 ---
 
 # SuperDoc CLI (v1)

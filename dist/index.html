@@ -19,11 +19,1699 @@
         -moz-osx-font-smoothing: grayscale;
         background-color: #f5f5f5;
       }
+      
+      .app {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        height: 64px;
+      }
+      
+      .logo {
+        font-size: 1.75rem;
+        font-weight: 700;
+      }
+      
+      .container {
+        flex: 1;
+        display: flex;
+        width: 100%;
+        height: calc(100vh - 64px);
+        margin-top: 64px;
+      }
+      
+      /* 左侧导航栏 */
+      .sidebar-left {
+        width: 200px;
+        background: #f8f9fa;
+        border-right: 1px solid #e9ecef;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        overflow-y: auto;
+        position: fixed;
+        left: 0;
+        top: 64px;
+        bottom: 0;
+        z-index: 100;
+      }
+      
+      /* 中间内容区 */
+      .content {
+        flex: 1;
+        padding: 1.5rem;
+        overflow-y: auto;
+        background: #f5f5f5;
+        height: 100%;
+        margin-left: 200px;
+      }
+      
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 0.8rem;
+        border-radius: 6px;
+        color: #495057;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 0.9rem;
+      }
+      
+      .nav-item:hover {
+        background: rgba(102, 126, 234, 0.1);
+        color: #667eea;
+      }
+      
+      .nav-item.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+      
+      .nav-icon {
+        font-size: 1.2rem;
+        width: 24px;
+        text-align: center;
+      }
+      
+      /* 系统健康度 */
+      .system-health {
+        margin-top: auto;
+        padding: 0.8rem;
+        background: white;
+        border-radius: 6px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+      
+      .system-health h3 {
+        font-size: 0.8rem;
+        font-weight: bold;
+        margin-bottom: 0.8rem;
+        color: #495057;
+      }
+      
+      .health-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.6rem;
+        font-size: 0.75rem;
+      }
+      
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      
+      .status-dot.healthy {
+        background: #28a745;
+      }
+      
+      .status-dot.normal {
+        background: #ffc107;
+      }
+      
+      .status-dot.warning {
+        background: #dc3545;
+      }
+      
+      .gas-price {
+        font-weight: bold;
+        color: #667eea;
+      }
+      
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.2);
+          opacity: 0.7;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      
+      /* 响应式设计 */
+      @media (max-width: 1200px) {
+        .sidebar-left {
+          width: 200px;
+        }
+      }
+      
+      @media (max-width: 992px) {
+        .sidebar-left {
+          width: 180px;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .container {
+          flex-direction: column;
+        }
+        
+        .sidebar-left {
+          width: 100%;
+          flex-direction: row;
+          padding: 1rem;
+          overflow-x: auto;
+          border-right: none;
+          border-bottom: 1px solid #e9ecef;
+        }
+        
+        .main-nav {
+          flex-direction: row;
+        }
+        
+        .nav-item {
+          white-space: nowrap;
+        }
+        
+        .system-health {
+          display: none;
+        }
+      }
+      
+      /* 内容区域样式 */
+      .monitor {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      
+      h1 {
+        margin-bottom: 0.5rem;
+        color: #333;
+      }
+      
+      .function-description {
+        margin-bottom: 2rem;
+        color: #666;
+        font-size: 1.1rem;
+        line-height: 1.5;
+      }
+      
+      .dashboard {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 2rem;
+      }
+      
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      
+      .metric-card {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 8px;
+        transition: transform 0.3s;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .metric-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+      
+      .metric-card.highlighted {
+        background: rgba(102, 126, 234, 0.05);
+        border: 1px solid #667eea;
+      }
+      
+      .metric-card h3 {
+        margin-bottom: 1rem;
+        color: #666;
+        font-size: 1rem;
+      }
+      
+      .metric-value {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 0.5rem;
+      }
+      
+      .metric-trend {
+        font-size: 0.9rem;
+      }
+      
+      .trend-up {
+        color: #28a745;
+        font-weight: bold;
+      }
+      
+      .trend-down {
+        color: #dc3545;
+        font-weight: bold;
+      }
+      
+      .risk-distribution {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      
+      .risk-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      
+      .risk-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+      
+      .risk-dot.low {
+        background: #28a745;
+      }
+      
+      .risk-dot.medium {
+        background: #ffc107;
+      }
+      
+      .risk-dot.high {
+        background: #dc3545;
+      }
+      
+      .charts-row {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      
+      .chart-container {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 8px;
+        flex: 1;
+      }
+      
+      .chart-container h3 {
+        margin-bottom: 1rem;
+        color: #333;
+      }
+      
+      /* 结算流程样式 */
+      .settlement {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      
+      .settlement-flow {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 2rem;
+      }
+      
+      .flow-steps {
+        margin-bottom: 2rem;
+      }
+      
+      .step {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 1.5rem;
+        position: relative;
+      }
+      
+      .step::before {
+        content: '';
+        position: absolute;
+        top: 25px;
+        left: 15px;
+        width: 2px;
+        height: calc(100% + 1rem);
+        background: #eee;
+        z-index: 1;
+      }
+      
+      .step:last-child::before {
+        display: none;
+      }
+      
+      .step-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #eee;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        margin-right: 1rem;
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s;
+      }
+      
+      .step.success .step-icon {
+        background: #28a745;
+        color: white;
+      }
+      
+      .step.failed .step-icon {
+        background: #dc3545;
+        color: white;
+      }
+      
+      .step.active .step-icon {
+        background: #667eea;
+        color: white;
+        animation: pulse 1s infinite;
+      }
+      
+      .step-content {
+        flex: 1;
+      }
+      
+      .step-content h3 {
+        margin-bottom: 0.5rem;
+        color: #333;
+      }
+      
+      .step-message {
+        font-size: 0.9rem;
+      }
+      
+      .step-message.success {
+        color: #28a745;
+        font-weight: bold;
+      }
+      
+      .step-message.failed {
+        color: #dc3545;
+        font-weight: bold;
+      }
+      
+      .error-section {
+        background: #f8d7da;
+        padding: 1.5rem;
+        border-radius: 8px;
+        border-left: 4px solid #dc3545;
+      }
+      
+      .error-section h3 {
+        margin-bottom: 1rem;
+        color: #721c24;
+      }
+      
+      .error-message {
+        margin-bottom: 1.5rem;
+        color: #721c24;
+        font-weight: bold;
+      }
+      
+      .error-actions {
+        display: flex;
+        gap: 1rem;
+      }
+      
+      .transactions-section {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+      
+      .transactions-section h2 {
+        margin-bottom: 1.5rem;
+        color: #333;
+      }
+      
+      .transactions-table {
+        overflow-x: auto;
+      }
+      
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      
+      th, td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+      }
+      
+      th {
+        background: #f8f9fa;
+        font-weight: bold;
+        color: #333;
+      }
+      
+      tr:hover {
+        background: #f8f9fa;
+      }
+      
+      .hash-link {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: bold;
+      }
+      
+      .hash-link:hover {
+        text-decoration: underline;
+      }
+      
+      td.success {
+        color: #28a745;
+        font-weight: bold;
+      }
+      
+      td.failed {
+        color: #dc3545;
+        font-weight: bold;
+      }
+      
+      td.processing {
+        color: #ffc107;
+        font-weight: bold;
+      }
+      
+      .btn {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 4px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+      }
+      
+      .btn.primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+      
+      .btn.secondary {
+        background: white;
+        color: #667eea;
+        border: 1px solid #667eea;
+      }
+      
+      .btn.outline {
+        background: white;
+        color: #333;
+        border: 1px solid #ddd;
+      }
+      
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        max-width: 500px;
+        height: 100%;
+        background: white;
+        box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        animation: slideIn 0.3s ease;
+      }
+      
+      .drawer-content {
+        padding: 2rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .drawer-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+      
+      .drawer-header h3 {
+        color: #333;
+        margin: 0;
+      }
+      
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #666;
+      }
+      
+      .transaction-details {
+        flex: 1;
+        margin-bottom: 2rem;
+      }
+      
+      .detail-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #eee;
+      }
+      
+      .detail-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+      
+      .detail-item .label {
+        width: 120px;
+        color: #666;
+        font-weight: bold;
+      }
+      
+      .detail-item .value {
+        flex: 1;
+        color: #333;
+        word-break: break-all;
+      }
+      
+      .copy-btn {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+      
+      .drawer-actions {
+        margin-top: auto;
+      }
+      
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
     </style>
-    <script type="module" crossorigin src="/assets/index-C0tDX2Sl.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BO6zbGa1.css">
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app" class="app">
+      <header class="header">
+        <div class="logo">AutoSpend系统</div>
+      </header>
+      <div class="container">
+        <!-- 左侧导航栏 -->
+        <aside class="sidebar-left">
+          <nav class="main-nav">
+            <a href="#" class="nav-item active">
+              <span class="nav-icon">📊</span>
+              <span class="nav-text">全局态势感知</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="nav-icon">💾</span>
+              <span class="nav-text">算力资源市集</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="nav-icon">🔒</span>
+              <span class="nav-text">智能合约沙盒</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="nav-icon">🛡️</span>
+              <span class="nav-text">意图验证网关</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="nav-icon">💰</span>
+              <span class="nav-text">智能钱包管家</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="nav-icon">⚡</span>
+              <span class="nav-text">原子结算引擎</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="nav-icon">🎯</span>
+              <span class="nav-text">协同激励广场</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="nav-icon">🛡️</span>
+              <span class="nav-text">合规治理看板</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="nav-icon">🔧</span>
+              <span class="nav-text">Agent工作台</span>
+            </a>
+          </nav>
+          <!-- 系统健康度监控 -->
+          <div class="system-health">
+            <h3>系统健康度</h3>
+            <div class="health-item">
+              <span>节点状态</span>
+              <span class="status-dot healthy"></span>
+            </div>
+            <div class="health-item">
+              <span>Gas价格</span>
+              <span class="gas-price">15 Gwei</span>
+            </div>
+            <div class="health-item">
+              <span>网络拥堵</span>
+              <span class="status-dot normal"></span>
+            </div>
+          </div>
+        </aside>
+        
+        <!-- 中间内容区 -->
+        <main class="content">
+          <div class="monitor">
+            <h1>全局态势感知</h1>
+            <p class="function-description">实时监控全网交易流，发现异常行为并预警，提供资金流动和风险分布的可视化分析</p>
+            
+            <!-- 态势大屏 -->
+            <div class="dashboard">
+              <div class="metrics-grid">
+                <div class="metric-card">
+                  <h3>当前活跃沙盒数</h3>
+                  <div class="metric-value">156</div>
+                  <div class="metric-trend">
+                    <span class="trend-up">↑ +12%</span>
+                  </div>
+                </div>
+                <div class="metric-card">
+                  <h3>今日交易总额</h3>
+                  <div class="metric-value">12500 $</div>
+                  <div class="metric-trend">
+                    <span class="trend-up">↑ +8%</span>
+                  </div>
+                </div>
+                <div class="metric-card">
+                  <h3>异常请求数</h3>
+                  <div class="metric-value">8</div>
+                  <div class="metric-trend">
+                    <span class="trend-down">↓ -5%</span>
+                  </div>
+                </div>
+                <div class="metric-card">
+                  <h3>风险等级分布</h3>
+                  <div class="risk-distribution">
+                    <div class="risk-item">
+                      <span class="risk-dot low"></span>
+                      <span>低风险: 85%</span>
+                    </div>
+                    <div class="risk-item">
+                      <span class="risk-dot medium"></span>
+                      <span>中风险: 10%</span>
+                    </div>
+                    <div class="risk-item">
+                      <span class="risk-dot high"></span>
+                      <span>高风险: 5%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- 图表区域 -->
+              <div class="charts-row">
+                <!-- 24小时交易趋势 -->
+                <div class="chart-container">
+                  <h3>24小时交易趋势</h3>
+                  <div style="width: 100%; height: 400px; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                    交易趋势图表
+                  </div>
+                </div>
+                
+                <!-- 风险等级分布 -->
+                <div class="chart-container">
+                  <h3>风险等级分布</h3>
+                  <div style="width: 100%; height: 400px; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                    风险分布图表
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script>
+      // 导航菜单点击事件
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function(e) {
+          e.preventDefault();
+          // 移除所有活跃状态
+          document.querySelectorAll('.nav-item').forEach(nav => {
+            nav.classList.remove('active');
+          });
+          // 添加当前活跃状态
+          this.classList.add('active');
+          
+          // 根据点击的导航项更新内容
+          const navText = this.querySelector('.nav-text').textContent;
+          updateContent(navText);
+        });
+      });
+      
+      // 更新内容函数
+      function updateContent(navText) {
+        const content = document.querySelector('.content');
+        
+        switch(navText) {
+          case '全局态势感知':
+            content.innerHTML = `
+              <div class="monitor">
+                <h1>全局态势感知</h1>
+                <p class="function-description">实时监控全网交易流，发现异常行为并预警，提供资金流动和风险分布的可视化分析</p>
+                
+                <!-- 态势大屏 -->
+                <div class="dashboard">
+                  <div class="metrics-grid">
+                    <div class="metric-card">
+                      <h3>当前活跃沙盒数</h3>
+                      <div class="metric-value">156</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +12%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>今日交易总额</h3>
+                      <div class="metric-value">12500 $</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +8%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>异常请求数</h3>
+                      <div class="metric-value">8</div>
+                      <div class="metric-trend">
+                        <span class="trend-down">↓ -5%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>风险等级分布</h3>
+                      <div class="risk-distribution">
+                        <div class="risk-item">
+                          <span class="risk-dot low"></span>
+                          <span>低风险: 85%</span>
+                        </div>
+                        <div class="risk-item">
+                          <span class="risk-dot medium"></span>
+                          <span>中风险: 10%</span>
+                        </div>
+                        <div class="risk-item">
+                          <span class="risk-dot high"></span>
+                          <span>高风险: 5%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- 图表区域 -->
+                  <div class="charts-row">
+                    <!-- 24小时交易趋势 -->
+                    <div class="chart-container">
+                      <h3>24小时交易趋势</h3>
+                      <div style="width: 100%; height: 400px; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                        交易趋势图表
+                      </div>
+                    </div>
+                    
+                    <!-- 风险等级分布 -->
+                    <div class="chart-container">
+                      <h3>风险等级分布</h3>
+                      <div style="width: 100%; height: 400px; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                        风险分布图表
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          case '算力资源市集':
+            content.innerHTML = `
+              <div class="monitor">
+                <h1>算力资源市集</h1>
+                <p class="function-description">提供算力资源的交易和管理，支持资源的发布、查询和购买</p>
+                
+                <!-- 算力资源列表 -->
+                <div class="dashboard">
+                  <div class="metrics-grid">
+                    <div class="metric-card">
+                      <h3>可用算力总量</h3>
+                      <div class="metric-value">12,500 H/s</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +5%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>活跃供应商</h3>
+                      <div class="metric-value">32</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +3</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>今日交易量</h3>
+                      <div class="metric-value">156</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +12%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>平均价格</h3>
+                      <div class="metric-value">0.05 $/H</div>
+                      <div class="metric-trend">
+                        <span class="trend-down">↓ -2%</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- 算力资源列表 -->
+                  <div style="margin-top: 2rem;">
+                    <h3>算力资源列表</h3>
+                    <div class="transactions-table">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>供应商</th>
+                            <th>算力类型</th>
+                            <th>算力大小</th>
+                            <th>价格</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>供应商A</td>
+                            <td>GPU</td>
+                            <td>1000 H/s</td>
+                            <td>0.04 $/H</td>
+                            <td class="success">可用</td>
+                            <td>
+                              <button class="btn primary">购买</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>供应商B</td>
+                            <td>CPU</td>
+                            <td>500 H/s</td>
+                            <td>0.02 $/H</td>
+                            <td class="success">可用</td>
+                            <td>
+                              <button class="btn primary">购买</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>供应商C</td>
+                            <td>GPU</td>
+                            <td>2000 H/s</td>
+                            <td>0.05 $/H</td>
+                            <td class="processing">处理中</td>
+                            <td>
+                              <button class="btn outline">查看</button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          case '智能合约沙盒':
+            content.innerHTML = `
+              <div class="monitor">
+                <h1>智能合约沙盒</h1>
+                <p class="function-description">提供智能合约的安全测试环境，支持合约的部署、测试和验证</p>
+                
+                <!-- 沙盒环境 -->
+                <div class="dashboard">
+                  <div class="metrics-grid">
+                    <div class="metric-card">
+                      <h3>活跃沙盒数</h3>
+                      <div class="metric-value">156</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +12%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>已部署合约</h3>
+                      <div class="metric-value">324</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +8</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>测试次数</h3>
+                      <div class="metric-value">1,250</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +15%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>安全漏洞</h3>
+                      <div class="metric-value">12</div>
+                      <div class="metric-trend">
+                        <span class="trend-down">↓ -3</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- 沙盒操作 -->
+                  <div style="margin-top: 2rem;">
+                    <h3>沙盒操作</h3>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                      <button class="btn primary">创建沙盒</button>
+                      <button class="btn secondary">部署合约</button>
+                      <button class="btn secondary">运行测试</button>
+                      <button class="btn secondary">安全扫描</button>
+                    </div>
+                    
+                    <!-- 合约列表 -->
+                    <h4>已部署合约</h4>
+                    <div class="transactions-table">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>合约名称</th>
+                            <th>合约地址</th>
+                            <th>部署时间</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>PaymentContract</td>
+                            <td>
+                              <a href="#" class="hash-link">0x1234567890...</a>
+                            </td>
+                            <td>2026-04-14 10:30</td>
+                            <td class="success">已部署</td>
+                            <td>
+                              <button class="btn outline">测试</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>TokenContract</td>
+                            <td>
+                              <a href="#" class="hash-link">0x9876543210...</a>
+                            </td>
+                            <td>2026-04-14 09:15</td>
+                            <td class="success">已部署</td>
+                            <td>
+                              <button class="btn outline">测试</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>EscrowContract</td>
+                            <td>
+                              <a href="#" class="hash-link">0xabcdef1234...</a>
+                            </td>
+                            <td>2026-04-14 08:45</td>
+                            <td class="failed">部署失败</td>
+                            <td>
+                              <button class="btn outline">重试</button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          case '意图验证网关':
+            content.innerHTML = `
+              <div class="monitor">
+                <h1>意图验证网关</h1>
+                <p class="function-description">验证Agent的支付意图，确保交易的合法性和安全性</p>
+                
+                <!-- 网关状态 -->
+                <div class="dashboard">
+                  <div class="metrics-grid">
+                    <div class="metric-card">
+                      <h3>今日验证请求</h3>
+                      <div class="metric-value">1,250</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +15%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>验证成功</h3>
+                      <div class="metric-value">1,180</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +12%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>验证失败</h3>
+                      <div class="metric-value">70</div>
+                      <div class="metric-trend">
+                        <span class="trend-down">↓ -5%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>平均验证时间</h3>
+                      <div class="metric-value">0.5s</div>
+                      <div class="metric-trend">
+                        <span class="trend-down">↓ -0.1s</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- 验证规则 -->
+                  <div style="margin-top: 2rem;">
+                    <h3>验证规则</h3>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                      <button class="btn primary">添加规则</button>
+                      <button class="btn secondary">编辑规则</button>
+                      <button class="btn secondary">删除规则</button>
+                    </div>
+                    
+                    <!-- 规则列表 -->
+                    <div class="transactions-table">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>规则名称</th>
+                            <th>规则类型</th>
+                            <th>优先级</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>金额限制</td>
+                            <td>金额验证</td>
+                            <td>高</td>
+                            <td class="success">启用</td>
+                            <td>
+                              <button class="btn outline">编辑</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>地址验证</td>
+                            <td>地址验证</td>
+                            <td>中</td>
+                            <td class="success">启用</td>
+                            <td>
+                              <button class="btn outline">编辑</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>频率限制</td>
+                            <td>频率验证</td>
+                            <td>中</td>
+                            <td class="success">启用</td>
+                            <td>
+                              <button class="btn outline">编辑</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>风险评估</td>
+                            <td>风险验证</td>
+                            <td>高</td>
+                            <td class="success">启用</td>
+                            <td>
+                              <button class="btn outline">编辑</button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          case '智能钱包管家':
+            content.innerHTML = `
+              <div class="monitor">
+                <h1>智能钱包管家</h1>
+                <p class="function-description">管理Agent的钱包，支持钱包连接、合约部署和资金管理</p>
+                
+                <!-- 钱包状态 -->
+                <div class="dashboard">
+                  <div class="metrics-grid">
+                    <div class="metric-card">
+                      <h3>已连接钱包</h3>
+                      <div class="metric-value">12</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +2</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>总余额</h3>
+                      <div class="metric-value">125.5 $</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +5.2 $</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>今日交易</h3>
+                      <div class="metric-value">32</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +8</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>合约部署</h3>
+                      <div class="metric-value">5</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +1</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- 钱包操作 -->
+                  <div style="margin-top: 2rem;">
+                    <h3>钱包操作</h3>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                      <button class="btn primary">连接钱包</button>
+                      <button class="btn secondary">部署合约</button>
+                      <button class="btn secondary">查看余额</button>
+                      <button class="btn secondary">转账</button>
+                    </div>
+                    
+                    <!-- 钱包列表 -->
+                    <h4>已连接钱包</h4>
+                    <div class="transactions-table">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>钱包地址</th>
+                            <th>余额</th>
+                            <th>网络</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <a href="#" class="hash-link">0x1234567890...</a>
+                            </td>
+                            <td>50.2 $</td>
+                            <td>Monad</td>
+                            <td class="success">已连接</td>
+                            <td>
+                              <button class="btn outline">管理</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <a href="#" class="hash-link">0x9876543210...</a>
+                            </td>
+                            <td>75.3 $</td>
+                            <td>Monad</td>
+                            <td class="success">已连接</td>
+                            <td>
+                              <button class="btn outline">管理</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <a href="#" class="hash-link">0xabcdef1234...</a>
+                            </td>
+                            <td>0 $</td>
+                            <td>Ethereum</td>
+                            <td class="processing">连接中</td>
+                            <td>
+                              <button class="btn outline">重试</button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          case '原子结算引擎':
+            content.innerHTML = `
+              <div class="settlement">
+                <h1>原子结算引擎</h1>
+                <p class="function-description">执行支付交易，确保资金转移的原子性，提供交易状态追踪和错误处理</p>
+                
+                <!-- 结算流程 -->
+                <div class="settlement-flow">
+                  <h2>结算流程</h2>
+                  <div class="flow-steps">
+                    <div class="step success">
+                      <div class="step-icon">✓</div>
+                      <div class="step-content">
+                        <h3>Agent请求支付</h3>
+                        <p class="step-message success">✓ Agent请求支付成功</p>
+                      </div>
+                    </div>
+                    <div class="step success">
+                      <div class="step-icon">✓</div>
+                      <div class="step-content">
+                        <h3>意图网关</h3>
+                        <p class="step-message success">✓ 意图验证成功</p>
+                      </div>
+                    </div>
+                    <div class="step success">
+                      <div class="step-icon">✓</div>
+                      <div class="step-content">
+                        <h3>沙盒规则</h3>
+                        <p class="step-message success">✓ 沙盒规则检查通过</p>
+                      </div>
+                    </div>
+                    <div class="step success">
+                      <div class="step-icon">✓</div>
+                      <div class="step-content">
+                        <h3>结算引擎</h3>
+                        <p class="step-message success">✓ 结算引擎处理成功</p>
+                      </div>
+                    </div>
+                    <div class="step success">
+                      <div class="step-icon">✓</div>
+                      <div class="step-content">
+                        <h3>结算成功</h3>
+                        <p class="step-message success">✓ 结算成功</p>
+                      </div>
+                    </div>
+                    <div class="step success">
+                      <div class="step-icon">✓</div>
+                      <div class="step-content">
+                        <h3>留存记录</h3>
+                        <p class="step-message success">✓ 留存记录成功</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 交易列表 -->
+                <div class="transactions-section">
+                  <h2>交易记录</h2>
+                  <div class="transactions-table">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>交易哈希</th>
+                          <th>发送方</th>
+                          <th>接收方</th>
+                          <th>金额</th>
+                          <th>状态</th>
+                          <th>操作</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <a href="#" class="hash-link">0x1234567890...</a>
+                          </td>
+                          <td>0xabcdef1234567890abcdef1234567890abcdef12</td>
+                          <td>0x1234567890abcdef1234567890abcdef12345678</td>
+                          <td>0.5 $</td>
+                          <td class="success">成功</td>
+                          <td>
+                            <button class="btn outline">查看详情</button>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <a href="#" class="hash-link">0x9876543210...</a>
+                          </td>
+                          <td>0xfedcba9876543210fedcba9876543210fedcba98</td>
+                          <td>0x0987654321098765432109876543210987654321</td>
+                          <td>1.2 $</td>
+                          <td class="failed">失败</td>
+                          <td>
+                            <button class="btn outline">查看详情</button>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <a href="#" class="hash-link">0xabcdef1234...</a>
+                          </td>
+                          <td>0x1122334455667788990011223344556677889900</td>
+                          <td>0x2233445566778899001122334455667788990011</td>
+                          <td>0.1 $</td>
+                          <td class="processing">处理中</td>
+                          <td>
+                            <button class="btn outline">查看详情</button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          case '协同激励广场':
+            content.innerHTML = `
+              <div class="monitor">
+                <h1>协同激励广场</h1>
+                <p class="function-description">提供协同激励机制，鼓励Agent参与系统建设和贡献</p>
+                
+                <!-- 激励状态 -->
+                <div class="dashboard">
+                  <div class="metrics-grid">
+                    <div class="metric-card">
+                      <h3>总激励池</h3>
+                      <div class="metric-value">10,000 $</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +1,000 $</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>活跃参与者</h3>
+                      <div class="metric-value">156</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +12</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>今日激励</h3>
+                      <div class="metric-value">500 $</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +50 $</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>完成任务数</h3>
+                      <div class="metric-value">324</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +24</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- 任务列表 -->
+                  <div style="margin-top: 2rem;">
+                    <h3>任务列表</h3>
+                    <div class="transactions-table">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>任务名称</th>
+                            <th>任务类型</th>
+                            <th>奖励</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>算力贡献</td>
+                            <td>资源贡献</td>
+                            <td>100 $</td>
+                            <td class="success">进行中</td>
+                            <td>
+                              <button class="btn primary">参与</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>安全测试</td>
+                            <td>安全贡献</td>
+                            <td>50 $</td>
+                            <td class="success">进行中</td>
+                            <td>
+                              <button class="btn primary">参与</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>社区建设</td>
+                            <td>社区贡献</td>
+                            <td>30 $</td>
+                            <td class="success">进行中</td>
+                            <td>
+                              <button class="btn primary">参与</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>技术文档</td>
+                            <td>知识贡献</td>
+                            <td>20 $</td>
+                            <td class="processing">审核中</td>
+                            <td>
+                              <button class="btn outline">查看</button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          case '合规治理看板':
+            content.innerHTML = `
+              <div class="monitor">
+                <h1>合规治理看板</h1>
+                <p class="function-description">提供合规监控和治理工具，确保系统运行符合法律法规</p>
+                
+                <!-- 合规状态 -->
+                <div class="dashboard">
+                  <div class="metrics-grid">
+                    <div class="metric-card">
+                      <h3>合规检查次数</h3>
+                      <div class="metric-value">1,250</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +15%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>合规问题</h3>
+                      <div class="metric-value">12</div>
+                      <div class="metric-trend">
+                        <span class="trend-down">↓ -3</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>解决率</h3>
+                      <div class="metric-value">95%</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +2%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>合规评分</h3>
+                      <div class="metric-value">92/100</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +3</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- 合规检查 -->
+                  <div style="margin-top: 2rem;">
+                    <h3>合规检查</h3>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                      <button class="btn primary">运行检查</button>
+                      <button class="btn secondary">查看报告</button>
+                      <button class="btn secondary">解决问题</button>
+                    </div>
+                    
+                    <!-- 问题列表 -->
+                    <h4>合规问题</h4>
+                    <div class="transactions-table">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>问题描述</th>
+                            <th>严重程度</th>
+                            <th>发现时间</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>未验证的交易</td>
+                            <td>中</td>
+                            <td>2026-04-14 10:30</td>
+                            <td class="success">已解决</td>
+                            <td>
+                              <button class="btn outline">查看</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>异常交易模式</td>
+                            <td>高</td>
+                            <td>2026-04-14 09:15</td>
+                            <td class="processing">处理中</td>
+                            <td>
+                              <button class="btn outline">处理</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>未记录的交易</td>
+                            <td>中</td>
+                            <td>2026-04-14 08:45</td>
+                            <td class="success">已解决</td>
+                            <td>
+                              <button class="btn outline">查看</button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          case 'Agent工作台':
+            content.innerHTML = `
+              <div class="monitor">
+                <h1>Agent工作台</h1>
+                <p class="function-description">提供Agent的管理和配置工具，支持Agent的创建、部署和监控</p>
+                
+                <!-- Agent状态 -->
+                <div class="dashboard">
+                  <div class="metrics-grid">
+                    <div class="metric-card">
+                      <h3>活跃Agent数</h3>
+                      <div class="metric-value">32</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +3</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>今日请求</h3>
+                      <div class="metric-value">1,250</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +15%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>成功请求</h3>
+                      <div class="metric-value">1,180</div>
+                      <div class="metric-trend">
+                        <span class="trend-up">↑ +12%</span>
+                      </div>
+                    </div>
+                    <div class="metric-card">
+                      <h3>失败请求</h3>
+                      <div class="metric-value">70</div>
+                      <div class="metric-trend">
+                        <span class="trend-down">↓ -5%</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Agent操作 -->
+                  <div style="margin-top: 2rem;">
+                    <h3>Agent操作</h3>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                      <button class="btn primary">创建Agent</button>
+                      <button class="btn secondary">部署Agent</button>
+                      <button class="btn secondary">监控Agent</button>
+                      <button class="btn secondary">管理Agent</button>
+                    </div>
+                    
+                    <!-- Agent列表 -->
+                    <h4>Agent列表</h4>
+                    <div class="transactions-table">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Agent名称</th>
+                            <th>类型</th>
+                            <th>状态</th>
+                            <th>请求数</th>
+                            <th>操作</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>支付Agent</td>
+                            <td>支付</td>
+                            <td class="success">活跃</td>
+                            <td>500</td>
+                            <td>
+                              <button class="btn outline">管理</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>监控Agent</td>
+                            <td>监控</td>
+                            <td class="success">活跃</td>
+                            <td>320</td>
+                            <td>
+                              <button class="btn outline">管理</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>分析Agent</td>
+                            <td>分析</td>
+                            <td class="processing">启动中</td>
+                            <td>0</td>
+                            <td>
+                              <button class="btn outline">查看</button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>安全Agent</td>
+                            <td>安全</td>
+                            <td class="success">活跃</td>
+                            <td>430</td>
+                            <td>
+                              <button class="btn outline">管理</button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          default:
+            content.innerHTML = `
+              <div style="display: flex; align-items: center; justify-content: center; height: 100%;">
+                <div style="text-align: center;">
+                  <h2>${navText}</h2>
+                  <p style="color: #666; margin-top: 1rem;">功能开发中...</p>
+                </div>
+              </div>
+            `;
+            break;
+        }
+      }
+    </script>
   </body>
 </html>
